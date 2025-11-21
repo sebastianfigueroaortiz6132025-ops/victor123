@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Física Interactiva</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+        <h1>Física Interactiva</h1>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="search.html">Buscar</a>
+            <a href="#">Acerca de</a>
+        </nav>
+    </header>
+
+    <!-- BODY -->
+    <main class="container">
+
+        <!-- ÍNDICE -->
+        <aside class="sidebar">
+            <div class="index-title">Índice de temas</div>
+            <ol id="tema-list"></ol>
+        </aside>
+
+        <!-- VENTANA PRINCIPAL -->
+        <section id="ventana" class="ventana">
+            <h2 id="titulo-tema">Selecciona un tema del índice</h2>
+
+            <div id="contenido-tema">
+                <p class="lead">Haz clic en un tema de la izquierda para ver explicaciones, ejercicios y herramientas interactivas.</p>
+            </div>
+
+            <div style="display:flex; gap:8px; margin-top:15px;">
+                <button id="prev" class="btn">Anterior</button>
+                <button id="next" class="btn">Siguiente</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        © 2025 - Física Interactiva | Proyecto educativo
+    </footer>
+
+    <!-- JS -->
+    <script src="assets/js/main.js"></script>
+
+</body>
+</html>

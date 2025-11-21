@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Buscar - App Física</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Buscar</h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="about.html">About</a>
+      <a href="recursos.html">Recursos</a>
+      <a href="search.html">Buscar</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <input id="q" type="search" placeholder="Buscar tema, fórmula o palabra clave" />
+    <button id="buscar">Buscar</button>
+
+    <div id="resultados"></div>
+  </main>
+
+  <script>
+    // búsqueda simple en el navegador (usa los mismos datos que main.js)
+    document.getElementById('buscar').addEventListener('click', () => {
+      const q = document.getElementById('q').value.toLowerCase();
+      if (!q) { document.getElementById('resultados').innerText = 'Escribe algo.'; return; }
+      // datos simples (duplicados brevemente)
+      const temas = window.top.tituloTemas || [];
+      const res = temas.filter(t => (t.titulo + ' ' + t.descripcion + ' ' + t.formulas.join(' ')).toLowerCase().includes(q));
+      document.getElementById('resultados').innerHTML = res.length
+        ? res.map(t => `<article><h4>${t.titulo}</h4><p>${t.descripcion}</p></article>`).join('')
+        : 'No hay coincidencias.';
+    });
+  </script>
+</body>
+</html>
